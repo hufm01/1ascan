@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="تطبيق إدارة الأقساط - تتبع المدفوعات والزبائن بسهولة">
+    <title>إي-سكان | إدارة الأقساط</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <span class="logo-text">إي-سكان</span>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"/>
+                    <rect x="14" y="3" width="7" height="7"/>
+                    <rect x="14" y="14" width="7" height="7"/>
+                    <rect x="3" y="14" width="7" height="7"/>
+                </svg>
+                <span>لوحة التحكم</span>
+            </a>
+            <a href="#" class="nav-item" data-page="customers" id="nav-customers">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <span>الزبائن</span>
+            </a>
+            <a href="#" class="nav-item" data-page="installments" id="nav-installments">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                    <line x1="1" y1="10" x2="23" y2="10"/>
+                </svg>
+                <span>الأقساط</span>
+            </a>
+            <a href="#" class="nav-item" data-page="payments" id="nav-payments">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="1" x2="12" y2="23"/>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+                <span>الدفعات</span>
+            </a>
+            <a href="#" class="nav-item" data-page="reports" id="nav-reports">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="20" x2="18" y2="10"/>
+                    <line x1="12" y1="20" x2="12" y2="4"/>
+                    <line x1="6" y1="20" x2="6" y2="14"/>
+                </svg>
+                <span>التقارير</span>
+            </a>
+            <a href="#" class="nav-item" data-page="reminders" id="nav-reminders">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                </svg>
+                <span>التنبيهات</span>
+                <span class="badge" id="reminder-badge" style="display:none;">0</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="theme-toggle" id="theme-toggle">
+                <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-btn" id="mobile-menu-btn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+    </button>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+        <!-- Dashboard Page -->
+        <section class="page active" id="page-dashboard">
+            <div class="page-header">
+                <h1>لوحة التحكم</h1>
+                <p class="page-subtitle">نظرة عامة على أعمالك</p>
+            </div>
+            <div class="stats-grid" id="stats-grid">
+                <div class="stat-card stat-customers">
+                    <div class="stat-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="stat-total-customers">0</span>
+                        <span class="stat-label">إجمالي الزبائن</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-active">
+                    <div class="stat-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                            <line x1="1" y1="10" x2="23" y2="10"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="stat-active-installments">0</span>
+                        <span class="stat-label">أقساط نشطة</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-collected">
+                    <div class="stat-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="stat-collected">0</span>
+                        <span class="stat-label">المبلغ المُحصّل</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-overdue">
+                    <div class="stat-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="8" x2="12" y2="12"/>
+                            <line x1="12" y1="16" x2="12.01" y2="16"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="stat-overdue">0</span>
+                        <span class="stat-label">متأخرات</span>
+                    </div>
+                </div>
+            </div>
+            <div class="dashboard-grid">
+                <div class="card upcoming-card">
+                    <div class="card-header">
+                        <h2>الدفعات القادمة</h2>
+                        <span class="card-badge" id="upcoming-count">0</span>
+                    </div>
+                    <div class="card-body" id="upcoming-list">
+                        <div class="empty-state">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                            <p>لا توجد دفعات قادمة</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card overdue-card">
+                    <div class="card-header">
+                        <h2>المتأخرات</h2>
+                        <span class="card-badge danger" id="overdue-count">0</span>
+                    </div>
+                    <div class="card-body" id="overdue-list">
+                        <div class="empty-state">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="8" x2="12" y2="12"/>
+                                <line x1="12" y1="16" x2="12.01" y2="16"/>
+                            </svg>
+                            <p>لا توجد متأخرات</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customers Page -->
+        <section class="page" id="page-customers">
+            <div class="page-header">
+                <h1>إدارة الزبائن</h1>
+                <button class="btn btn-primary" id="btn-add-customer">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                    إضافة زبون
+                </button>
+            </div>
+            <div class="search-bar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" placeholder="بحث عن زبون..." id="search-customer">
+            </div>
+            <div class="customers-grid" id="customers-grid">
+                <div class="empty-state large">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <line x1="19" y1="8" x2="19" y2="14"/>
+                        <line x1="22" y1="11" x2="16" y2="11"/>
+                    </svg>
+                    <h3>لا يوجد زبائن بعد</h3>
+                    <p>ابدأ بإضافة أول زبون لك</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Installments Page -->
+        <section class="page" id="page-installments">
+            <div class="page-header">
+                <h1>إدارة الأقساط</h1>
+                <button class="btn btn-primary" id="btn-add-installment">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                    إنشاء قسط جديد
+                </button>
+            </div>
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">الكل</button>
+                <button class="filter-btn" data-filter="active">نشط</button>
+                <button class="filter-btn" data-filter="completed">مكتمل</button>
+                <button class="filter-btn" data-filter="overdue">متأخر</button>
+            </div>
+            <div class="installments-list" id="installments-list">
+                <div class="empty-state large">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3">
+                        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                        <line x1="1" y1="10" x2="23" y2="10"/>
+                    </svg>
+                    <h3>لا توجد أقساط</h3>
+                    <p>أنشئ أول قسط لأحد زبائنك</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Payments Page -->
+        <section class="page" id="page-payments">
+            <div class="page-header">
+                <h1>سجل الدفعات</h1>
+            </div>
+            <div class="payments-table-wrapper">
+                <table class="payments-table" id="payments-table">
+                    <thead>
+                        <tr>
+                            <th>الزبون</th>
+                            <th>المبلغ</th>
+                            <th>التاريخ</th>
+                            <th>رقم الدفعة</th>
+                            <th>الحالة</th>
+                        </tr>
+                    </thead>
+                    <tbody id="payments-tbody">
+                    </tbody>
+                </table>
+                <div class="empty-state large" id="payments-empty">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3">
+                        <line x1="12" y1="1" x2="12" y2="23"/>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                    </svg>
+                    <h3>لا توجد دفعات مسجلة</h3>
+                    <p>ستظهر هنا جميع الدفعات المسجلة</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reports Page -->
+        <section class="page" id="page-reports">
+            <div class="page-header">
+                <h1>التقارير</h1>
+            </div>
+            <div class="reports-grid">
+                <div class="report-card" id="report-overdue-card">
+                    <div class="report-header overdue-header">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="8" x2="12" y2="12"/>
+                            <line x1="12" y1="16" x2="12.01" y2="16"/>
+                        </svg>
+                        <h2>المتأخرون عن الدفع</h2>
+                    </div>
+                    <div class="report-body" id="report-overdue-list">
+                        <div class="empty-state">
+                            <p>لا يوجد متأخرون 🎉</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="report-card" id="report-paid-card">
+                    <div class="report-header paid-header">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                        <h2>المُسددون بالكامل</h2>
+                    </div>
+                    <div class="report-body" id="report-paid-list">
+                        <div class="empty-state">
+                            <p>لا يوجد مسددون بعد</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="report-card full-width" id="report-summary-card">
+                    <div class="report-header summary-header">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                        <h2>ملخص مالي</h2>
+                    </div>
+                    <div class="report-body">
+                        <div class="summary-stats">
+                            <div class="summary-item">
+                                <span class="summary-label">إجمالي المبالغ</span>
+                                <span class="summary-value" id="report-total-amount">0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">المبلغ المُحصّل</span>
+                                <span class="summary-value collected" id="report-collected">0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">المبلغ المتبقي</span>
+                                <span class="summary-value remaining" id="report-remaining">0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">نسبة التحصيل</span>
+                                <span class="summary-value percentage" id="report-percentage">0%</span>
+                            </div>
+                        </div>
+                        <div class="progress-bar-large">
+                            <div class="progress-fill" id="report-progress" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reminders Page -->
+        <section class="page" id="page-reminders">
+            <div class="page-header">
+                <h1>التنبيهات</h1>
+                <button class="btn btn-secondary" id="btn-enable-notifications">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                    </svg>
+                    تفعيل الإشعارات
+                </button>
+            </div>
+            <div class="reminders-list" id="reminders-list">
+                <div class="empty-state large">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                    </svg>
+                    <h3>لا توجد تنبيهات</h3>
+                    <p>ستظهر هنا تنبيهات مواعيد الدفع</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add Customer Modal -->
+    <div class="modal-overlay" id="modal-customer">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-customer-title">إضافة زبون جديد</h2>
+                <button class="modal-close" id="close-customer-modal">&times;</button>
+            </div>
+            <form id="form-customer" class="modal-body">
+                <input type="hidden" id="customer-id">
+                <div class="form-group">
+                    <label for="customer-name">اسم الزبون *</label>
+                    <input type="text" id="customer-name" placeholder="أدخل اسم الزبون" required>
+                </div>
+                <div class="form-group">
+                    <label for="customer-phone">رقم الهاتف *</label>
+                    <input type="tel" id="customer-phone" placeholder="07XXXXXXXXX" required>
+                </div>
+                <div class="form-group">
+                    <label for="customer-notes">ملاحظات</label>
+                    <textarea id="customer-notes" placeholder="ملاحظات إضافية (اختياري)" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="customer-id-photo">صورة الهوية (اختياري)</label>
+                    <div class="file-upload" id="file-upload-area">
+                        <input type="file" id="customer-id-photo" accept="image/*" hidden>
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                            <polyline points="21 15 16 10 5 21"/>
+                        </svg>
+                        <span>اضغط لرفع صورة الهوية</span>
+                        <img id="id-photo-preview" class="photo-preview" style="display:none;">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary" id="btn-save-customer">حفظ الزبون</button>
+                    <button type="button" class="btn btn-ghost" id="btn-cancel-customer">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Installment Modal -->
+    <div class="modal-overlay" id="modal-installment">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>إنشاء قسط جديد</h2>
+                <button class="modal-close" id="close-installment-modal">&times;</button>
+            </div>
+            <form id="form-installment" class="modal-body">
+                <div class="form-group">
+                    <label for="installment-customer">اختر الزبون *</label>
+                    <select id="installment-customer" required>
+                        <option value="">-- اختر زبون --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="installment-total">المبلغ الكلي *</label>
+                    <div class="input-with-suffix">
+                        <input type="number" id="installment-total" placeholder="0" min="1" required>
+                        <span class="input-suffix">د.ع</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="installment-count">عدد الأقساط *</label>
+                    <input type="number" id="installment-count" placeholder="مثال: 12" min="1" max="120" required>
+                </div>
+                <div class="form-group">
+                    <label for="installment-start-date">تاريخ بداية الدفع *</label>
+                    <input type="date" id="installment-start-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="installment-interval">فترة الدفع</label>
+                    <select id="installment-interval">
+                        <option value="monthly">شهري</option>
+                        <option value="weekly">أسبوعي</option>
+                        <option value="biweekly">كل أسبوعين</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="installment-notes">ملاحظات</label>
+                    <textarea id="installment-notes" placeholder="وصف القسط (اختياري)" rows="2"></textarea>
+                </div>
+                <div class="installment-preview" id="installment-preview" style="display:none;">
+                    <h3>معاينة القسط</h3>
+                    <div class="preview-row">
+                        <span>مبلغ كل قسط:</span>
+                        <strong id="preview-amount">0 د.ع</strong>
+                    </div>
+                    <div class="preview-row">
+                        <span>آخر دفعة:</span>
+                        <strong id="preview-last-date">-</strong>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">إنشاء القسط</button>
+                    <button type="button" class="btn btn-ghost" id="btn-cancel-installment">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Customer Detail Modal -->
+    <div class="modal-overlay" id="modal-customer-detail">
+        <div class="modal modal-large">
+            <div class="modal-header">
+                <h2 id="detail-customer-name">تفاصيل الزبون</h2>
+                <button class="modal-close" id="close-detail-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="customer-detail-body">
+            </div>
+        </div>
+    </div>
+
+    <!-- Installment Detail / Pay Modal -->
+    <div class="modal-overlay" id="modal-installment-detail">
+        <div class="modal modal-large">
+            <div class="modal-header">
+                <h2 id="detail-installment-title">تفاصيل القسط</h2>
+                <button class="modal-close" id="close-installment-detail-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="installment-detail-body">
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Dialog -->
+    <div class="modal-overlay" id="modal-confirm">
+        <div class="modal modal-small">
+            <div class="modal-header">
+                <h2 id="confirm-title">تأكيد</h2>
+            </div>
+            <div class="modal-body">
+                <p id="confirm-message">هل أنت متأكد؟</p>
+                <div class="modal-actions">
+                    <button class="btn btn-danger" id="btn-confirm-yes">نعم</button>
+                    <button class="btn btn-ghost" id="btn-confirm-no">لا</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
